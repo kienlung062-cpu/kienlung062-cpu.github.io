@@ -1,72 +1,26 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>葱白记账本 · CongBai Ledger</title>
-<style>
-:root{--bg:#f6f2e9;--ink:#1f2937;--muted:#6b7280;--card:#fffdf8;--line:#e9dfcc;--green:#15803d;--blue:#2563eb;--shadow:0 18px 45px rgba(88,68,28,.13);--radius:24px}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}a{color:inherit;text-decoration:none}
-.hero{min-height:520px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff8e8 0%,#eaf7ec 52%,#dbeafe 100%);padding:72px 22px}
-.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(34,197,94,.16)}.hero:after{content:"";position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:rgba(37,99,235,.10)}
-.wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:14px;background:#166534;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 18px rgba(22,101,52,.22)}.nav a{padding:10px 16px;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:999px;color:var(--green);font-weight:700;margin-bottom:22px}h1{font-size:56px;line-height:1.08;margin:0 0 20px;letter-spacing:-2px}h1 span{color:var(--green)}.lead{font-size:20px;line-height:1.8;color:#4b5563;max-width:660px;margin:0 0 32px}.actions{display:flex;flex-wrap:wrap;gap:14px}.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:16px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.1)}.btn-primary{background:var(--green);color:#fff}.btn-secondary{background:#fff;border:1px solid var(--line)}
-.hero-card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}.balance{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}.balance strong{display:block;font-size:34px;color:var(--ink);margin-top:8px}.rows{margin-top:24px;display:grid;gap:14px}.row{display:flex;justify-content:space-between;padding:15px 16px;background:#fff;border:1px solid var(--line);border-radius:16px}.row small{color:var(--muted)}
-section{padding:76px 22px}.wrap h2{font-size:36px;margin:0 0 14px}.sub{color:var(--muted);line-height:1.8;max-width:760px;margin:0 0 36px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.feature,.channel,.note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(88,68,28,.08)}.feature .icon{font-size:32px;margin-bottom:16px}.feature h3{margin:0 0 10px}.feature p{margin:0;color:var(--muted);line-height:1.7}
-.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.channel{display:flex;flex-direction:column;gap:16px}.ch-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:#ecfdf5;color:var(--green)}.channel h3{margin:0 0 8px}.channel p{margin:0;color:var(--muted);line-height:1.65}.ch-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:800;color:var(--blue);word-break:break-all}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.chip{padding:5px 10px;border-radius:999px;background:#f3f4f6}.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.note h3{margin:0 0 10px}.note p{margin:0;color:var(--muted);line-height:1.75}footer{padding:34px 22px;color:var(--muted);text-align:center}.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:900px){.hero-grid,.grid,.notes,.channels{grid-template-columns:1fr}h1{font-size:38px}.nav{margin-bottom:38px}}
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <nav class="nav"><a class="brand" href="#top"><span class="logo">葱</span><span>葱白记账本</span></a><a href="#channels">官方渠道</a></nav>
-    <div class="hero-grid" id="top">
-      <div>
-        <div class="badge">● 完全离线 · 无需账号 · 数据只存本机</div>
-        <h1>把日常收支，<br><span>留在自己电脑里</span></h1>
-        <p class="lead">葱白记账本是一款 Windows 个人记账工具：记一笔更顺手，预算与学期统计一目了然，账单、备份和报表都在本地完成。不注册、不联网、不采集个人信息。</p>
-        <div class="actions"><a class="btn btn-primary" href="#channels">查看下载渠道</a></div>
-      </div>
-      <div class="hero-card"><div class="balance"><span>本地记账</span><strong>收支清楚 · 隐私可控</strong></div><div class="rows"><div class="row"><span>预算提醒</span><span>超支及时提示</span></div><div class="row"><span>学生场景</span><span>AA 平摊 · 定时提醒</span></div><div class="row"><span>安全留存</span><small>数据保存于本机，卸载时可保留账本文件</small></div></div></div>
-    </div>
-  </div>
-</header>
-
-<section><div class="wrap"><h2>功能围绕“好记账、看得懂、不怕丢”</h2><p class="sub">不是把财务软件堆成复杂菜单，而是把日常高频动作做轻：记录快、分类清、预算有提醒，导出和备份随时可用。</p><div class="grid">
-  <div class="feature"><div class="icon">📒</div><h3>三类收支记录</h3><p>支出、收入、信用记录一次填完，支持金额、分类、成员、账户、币种和备注，账目结构清楚。</p></div>
-  <div class="feature"><div class="icon">🎯</div><h3>预算与目标管理</h3><p>月度总预算、分类预算、储蓄目标与心愿清单同屏查看，超支及时提醒，避免月底才发现花超。</p></div>
-  <div class="feature"><div class="icon">🎓</div><h3>学生场景更贴心</h3><p>校园分类、学期统计、AA 平摊和定时提醒，覆盖宿舍共同开销、课程备忘和学期消费复盘。</p></div>
-  <div class="feature"><div class="icon">📊</div><h3>多视角财务分析</h3><p>收支趋势、分类占比、成员对比、每日曲线与净资产走势，支持 xlsx 与 PDF 报表导出。</p></div>
-  <div class="feature"><div class="icon">📂</div><h3>账单导入与备份</h3><p>导入微信、支付宝或银行账单 CSV/xlsx 后自动去重；一键备份、恢复和自动备份到指定目录。</p></div>
-  <div class="feature"><div class="icon">🔒</div><h3>隐私由本机掌握</h3><p>不收集个人信息，不上传、不联网；应用锁保护隐私，账本数据留在自己的电脑目录中。</p></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>葱白记账本 · 本地记账软件</title><style>
+:root{--bg:#f6f2e9;--ink:#1f2937;--muted:#6b7280;--card:#fffdf8;--line:#e9dfcc;--green:#15803d;--blue:#2563eb;--r:18px}*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}.hero{padding:70px 0 44px;background:linear-gradient(135deg,#fff8e8,#eaf7ec 55%,#dbeafe)}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px}.brand{font-weight:800;font-size:20px}.badge{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--green);font-weight:700;margin-bottom:20px}h1{font-size:48px;line-height:1.15;margin:0 0 18px}h1 span{color:var(--green)}.lead{font-size:19px;line-height:1.8;color:#4b5563;max-width:640px;margin:0 0 28px}.btn{display:inline-flex;padding:14px 22px;border-radius:14px;font-weight:800;background:var(--green);color:#fff}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}section{padding:56px 0}h2{font-size:32px;margin:0 0 12px}.sub{color:var(--muted);line-height:1.8;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature h3{margin:0 0 8px}.feature p,.note p{margin:0;color:var(--muted);line-height:1.7}.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.channel{display:flex;flex-direction:column;gap:12px}.channel h3{margin:0 0 6px}.ch-link{font-weight:800;color:var(--blue);word-break:break-all}.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.chip{padding:5px 10px;border-radius:999px;background:#f3f4f6}.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}footer{padding:30px 22px;color:var(--muted);text-align:center}.links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:10px}@media(max-width:860px){.grid,.channels,.notes{grid-template-columns:1fr}h1{font-size:34px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><nav class="nav"><b>葱白记账本</b><a href="#channels">下载渠道</a></nav><div><span class="badge">完全离线 · 无需账号 · 数据只存本机</span><h1>把日常收支<br><span>留在自己电脑里</span></h1><p class="lead">一款 Windows 个人记账工具：记一笔更顺手，预算与学期统计一目了然，账单、备份和报表都在本地完成。不注册、不联网、不采集个人信息。</p><a class="btn" href="#channels">查看下载渠道</a></div></div></header>
+<section><div class="wrap"><h2>功能介绍</h2><p class="sub">围绕日常记账、预算提醒、学生场景和本地备份设计，界面简单，数据由你自己掌握。</p><div class="grid">
+<div class="card feature"><h3>收支记录</h3><p>支持支出、收入、信用记录，可填写分类、成员、账户、币种和备注。</p></div>
+<div class="card feature"><h3>预算与目标</h3><p>月度预算、分类预算、储蓄目标和心愿清单同屏查看，超支及时提醒。</p></div>
+<div class="card feature"><h3>学生场景</h3><p>校园分类、学期统计、AA 平摊和定时提醒，适合宿舍与课程场景。</p></div>
+<div class="card feature"><h3>账目分析</h3><p>查看收支趋势、分类占比、成员对比和每日消费情况，可导出报表。</p></div>
+<div class="card feature"><h3>导入备份</h3><p>可导入常见账单表格，支持一键备份、恢复和自动备份到指定目录。</p></div>
+<div class="card feature"><h3>隐私保护</h3><p>数据保存在本机，不上传、不收集；支持应用锁保护账本隐私。</p></div>
 </div></div></section>
-
-<section><div class="wrap"><h2>为什么适合长期日常使用</h2><p class="sub">轻量启动、本地优先、界面贴近生活记账；功能覆盖从随手记一笔到月度复盘，同时保留数据备份与报表导出能力。</p><div class="grid">
-  <div class="feature"><div class="icon">⚡</div><h3>上手门槛低</h3><p>无需注册账号，打开即可记账；分类、成员、账户可按自己的习惯自定义，不被固定模板限制。</p></div>
-  <div class="feature"><div class="icon">🌐</div><h3>多语言与主题</h3><p>提供多种界面语言、配色主题和内置背景，也支持自定义背景，金额用液晶数字字体更醒目。</p></div>
-  <div class="feature"><div class="icon">💾</div><h3>升级不打扰数据</h3><p>覆盖安装即可，账本数据不受影响；卸载时保留账本数据和说明文件，降低误删风险。</p></div>
+<section><div class="wrap"><h2>使用优点</h2><p class="sub">打开就能记，不需要先学习复杂财务流程；日常升级不会影响原有账本。</p><div class="grid">
+<div class="card feature"><h3>上手简单</h3><p>无需注册账号，分类、成员和账户可按自己的习惯调整。</p></div>
+<div class="card feature"><h3>界面灵活</h3><p>提供多种语言、配色主题和背景，金额显示清晰醒目。</p></div>
+<div class="card feature"><h3>数据稳妥</h3><p>升级安装不会覆盖账本；卸载时可保留账本数据和说明文件。</p></div>
 </div></div></section>
-
-<section id="channels"><div class="wrap"><h2>只保留以下发布渠道</h2><p class="sub">你可以通过下面四个渠道查看项目介绍，或选择适合自己的方式获取安装包。</p><div class="channels">
-  <a class="channel" href="https://gitee.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">
-    <div class="ch-icon">📦</div><div><h3>Gitee 主页（国内推荐）</h3><p>查看项目说明、版本信息与国内分发入口。</p><div class="meta"><span class="chip">国内访问</span><span class="chip">项目主页</span></div></div><div class="ch-link">gitee.com/kienlung062-cpu/congbai-ledger</div>
-  </a>
-  <a class="channel" href="https://gitee.com/kienlung062-cpu/congbai-ledger/releases" target="_blank" rel="noopener">
-    <div class="ch-icon">⬇️</div><div><h3>Gitee 直接下载 exe</h3><p>从 Gitee Releases 获取 Windows 安装包。</p><div class="meta"><span class="chip">版本下载页</span><span class="chip">Windows 安装包</span></div></div><div class="ch-link">gitee.com/kienlung062-cpu/congbai-ledger/releases</div>
-  </a>
-  <a class="channel" href="https://pan.baidu.com/s/1_GiL13-seXMD3twBpufYg?pwd=r2rb" target="_blank" rel="noopener">
-    <div class="ch-icon">☁️</div><div><h3>百度网盘下载</h3><p>网盘备用下载渠道；提取码：r2rb。</p><div class="meta"><span class="chip">提取码 r2rb</span><span class="chip">备用下载</span></div></div><div class="ch-link">pan.baidu.com/s/1_GiL13-seXMD3twBpufYg?pwd=r2rb</div>
-  </a>
-  <a class="channel" href="https://github.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">
-    <div class="ch-icon">🌍</div><div><h3>GitHub 主页（国际）</h3><p>面向国际访问者的项目主页与版本发布入口。</p><div class="meta"><span class="chip">国际访问</span><span class="chip">GitHub</span></div></div><div class="ch-link">github.com/kienlung062-cpu/congbai-ledger</div>
-  </a>
+<section id="channels"><div class="wrap"><h2>获取安装包</h2><p class="sub">通过下面渠道查看项目介绍或获取 Windows 安装包。</p><div class="channels">
+<a class="card channel" href="https://gitee.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener"><h3>Gitee 主页（国内推荐）</h3><p>查看项目说明、版本信息与国内入口。</p><div class="meta"><span class="chip">国内访问</span><span class="chip">项目主页</span></div><div class="ch-link">gitee.com/kienlung062-cpu/congbai-ledger</div></a>
+<a class="card channel" href="https://gitee.com/kienlung062-cpu/congbai-ledger/releases" target="_blank" rel="noopener"><h3>Gitee 版本下载页</h3><p>获取 Windows 安装包。</p><div class="meta"><span class="chip">版本下载</span><span class="chip">Windows</span></div><div class="ch-link">gitee.com/kienlung062-cpu/congbai-ledger/releases</div></a>
+<a class="card channel" href="https://pan.baidu.com/s/1_GiL13-seXMD3twBpufYg?pwd=r2rb" target="_blank" rel="noopener"><h3>百度网盘下载</h3><p>网盘备用下载渠道；提取码：r2rb。</p><div class="meta"><span class="chip">提取码 r2rb</span><span class="chip">备用下载</span></div><div class="ch-link">pan.baidu.com/s/1_GiL13-seXMD3twBpufYg?pwd=r2rb</div></a>
+<a class="card channel" href="https://github.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener"><h3>GitHub 主页（国际）</h3><p>面向国际访问者的项目主页与版本入口。</p><div class="meta"><span class="chip">国际访问</span><span class="chip">GitHub</span></div><div class="ch-link">github.com/kienlung062-cpu/congbai-ledger</div></a>
 </div></div></section>
-
-<section><div class="wrap notes">
-  <div class="note"><h3>数据与升级</h3><p>升级安装不会影响原有账本；旧授权继续有效。账本数据会保留在电脑本地，换设备时可按软件内的备份说明迁移。</p></div>
-  <div class="note"><h3>联系开发者</h3><p>开发者：Kienlung<br>邮箱：catkvc@163.com<br>公开下载渠道以本页列出的 Gitee、百度网盘和 GitHub 为准。</p></div>
-</div></section>
-
-<footer><div>© 2026 Kienlung · CongBai Ledger 葱白记账本</div><div class="footer-links"><a href="https://gitee.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">Gitee</a><a href="https://github.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">GitHub</a><a href="mailto:catkvc@163.com">catkvc@163.com</a></div></footer>
+<section><div class="wrap notes"><div class="card note"><h3>数据与升级</h3><p>升级安装不会影响原有账本；旧授权继续有效。换设备时可按软件内的备份说明迁移账本。</p></div><div class="card note"><h3>联系开发者</h3><p>开发者：Kienlung<br>邮箱：catkvc@163.com<br>下载渠道以本页列出的 Gitee、百度网盘和 GitHub 为准。</p></div></div></section>
+<footer>© 2026 Kienlung · 葱白记账本<div class="links"><a href="https://gitee.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">Gitee</a><a href="https://github.com/kienlung062-cpu/congbai-ledger" target="_blank" rel="noopener">GitHub</a><a href="mailto:catkvc@163.com">catkvc@163.com</a></div></footer>
 </body></html>
